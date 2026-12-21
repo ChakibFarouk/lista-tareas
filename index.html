@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lista de tareas · Chakib Farouk</title><link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilo.css"><script src="tema.js"></script>
+<style>ul{list-style:none;padding:0;margin-top:1rem}li{display:flex;align-items:center;gap:.7rem;padding:.7rem 0;border-bottom:1px solid var(--bd)}li span{flex:1;word-break:break-word}li.done span{text-decoration:line-through;color:var(--mu)}
+.fl{display:flex;gap:.4rem;margin-top:1rem}.fl button{flex:1}.fl .on{background:var(--ac2);color:var(--ac);border-color:var(--ac)}input[type=checkbox]{width:18px;height:18px;accent-color:var(--ac)}.ft{display:flex;justify-content:space-between;margin-top:1rem;font-size:.9rem}</style></head><body><main class="app"><div class="top"><a href="https://chakibfarouk.github.io/#proyectos">← Volver al portfolio</a><button class="icon" data-toggle-theme></button></div>
+<h1>Lista de tareas</h1><p class="mu" style="margin-bottom:1.2rem">Tus tareas se guardan en este navegador.</p>
+<div class="card"><form id="f" class="row"><input id="t" class="field" placeholder="¿Qué tienes que hacer?" aria-label="Nueva tarea" maxlength="120"><button class="btn">Añadir</button></form>
+<div class="fl"><button class="icon on" data-f="all">Todas</button><button class="icon" data-f="act">Pendientes</button><button class="icon" data-f="done">Hechas</button></div>
+<ul id="l"></ul><div class="ft"><span id="c" class="mu"></span><button id="cl" class="icon">Borrar hechas</button></div></div></main>
+<script>
+let ts=JSON.parse(localStorage.getItem('tareas')||'[]'),f='all';const L=document.getElementById('l');
+const save=()=>{localStorage.setItem('tareas',JSON.stringify(ts));draw()};
+function draw(){const v=ts.filter(t=>f==='all'||(f==='done')===t.d);L.innerHTML='';
+if(!v.length)L.innerHTML='<li class="empty" style="display:block;border:0">'+(ts.length?'No hay tareas en este filtro.':'Aún no hay tareas. Añade la primera arriba.')+'</li>';
+v.forEach(t=>{const li=document.createElement('li');li.className=t.d?'done':'';li.innerHTML='<input type="checkbox" aria-label="Completar"'+(t.d?' checked':'')+'><span></span><button class="icon" aria-label="Borrar">✕</button>';li.querySelector('span').textContent=t.x;
+li.querySelector('input').onchange=()=>{t.d=!t.d;save()};li.querySelector('button').onclick=()=>{ts=ts.filter(o=>o!==t);save()};L.append(li)});
+const p=ts.filter(t=>!t.d).length;document.getElementById('c').textContent=p+(p===1?' tarea pendiente':' tareas pendientes')}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const i=document.getElementById('t');if(!i.value.trim())return;ts.unshift({x:i.value.trim(),d:false});i.value='';save()};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(o=>o.classList.toggle('on',o===b));draw()});
+document.getElementById('cl').onclick=()=>{ts=ts.filter(t=>!t.d);save()};draw();
+</script></body></html>

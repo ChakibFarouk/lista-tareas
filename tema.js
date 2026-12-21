@@ -1,0 +1,2 @@
+(function(){const k='tema',r=document.documentElement;r.dataset.theme=localStorage.getItem(k)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('[data-toggle-theme]').forEach(b=>{const s=()=>b.textContent=r.dataset.theme==='dark'?'☀':'☾';s();b.setAttribute('aria-label','Cambiar tema');b.onclick=()=>{r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';localStorage.setItem(k,r.dataset.theme);s()}})})})();
