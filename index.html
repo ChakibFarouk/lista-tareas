@@ -4,7 +4,7 @@
 <h1>Lista de tareas</h1><p class="mu" style="margin-bottom:1.2rem">Tus tareas se guardan en este navegador.</p>
 <div class="card"><form id="f" class="row"><input id="t" class="field" placeholder="¿Qué tienes que hacer?" aria-label="Nueva tarea" maxlength="120"><button class="btn">Añadir</button></form>
 <div class="fl"><button class="icon on" data-f="all">Todas</button><button class="icon" data-f="act">Pendientes</button><button class="icon" data-f="done">Hechas</button></div>
-<ul id="l"></ul><div class="ft"><span id="c" class="mu"></span><button id="cl" class="icon">Borrar hechas</button></div></div></main>
+<ul id="l"></ul><div class="ft"><span id="c" class="mu"></span><button id="cl" class="icon">Borrar hechas</button></div></div><p class="mu" style="text-align:center;margin-top:2.5rem;font-size:.85rem"><a href="https://chakibfarouk.github.io/privacidad.html">Política de privacidad</a> · <a href="#" onclick="configurarCookies();return false">Configurar cookies</a></p></main>
 <script>
 let ts=JSON.parse(localStorage.getItem('tareas')||'[]'),f='all';const L=document.getElementById('l');
 const save=()=>{localStorage.setItem('tareas',JSON.stringify(ts));draw()};
