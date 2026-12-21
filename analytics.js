@@ -1,6 +1,6 @@
 // Google Analytics 4 con aviso de cookies (RGPD).
 // Sustituye el ID por el tuyo (Administrar > Flujos de datos). Mientras sea el de ejemplo, no se carga nada.
-const GA_ID = 'G-AB12CD34EF';
+const GA_ID = 'G-XXXXXXXXXX';
 (function(){
   if(!/^G-[A-Z0-9]+$/.test(GA_ID)||GA_ID==='G-XXXXXXXXXX')return;
   const K='consentimiento-analytics';
